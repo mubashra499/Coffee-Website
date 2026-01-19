@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Coffee Shop Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL STYLES ===== */ 
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: #f5f5f5;
+    padding-top: 70px; /* space for fixed navbar */
+}
+
+/* ===== FIXED NAVBAR ===== */
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #3e2723;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li{
+    cursor: pointer;
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1{
+    font-size: 50px;
+}
+
+.hero p{
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* ===== MENU SECTION ===== */
+.menu{
+    padding: 50px 30px;
+}
+
+/* ===== STICKY HEADING ===== */
+.sticky-title{
+    position: sticky;
+    top: 70px; /* below navbar */
+    background: #ffcc80;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 500;
+}
+
+/* ===== RELATIVE CONTAINER ===== */
+.cards{
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    position: relative; /* RELATIVE */
+}
+
+/* ===== COFFEE CARD ===== */
+.card{
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width: 100%;
+    border-radius: 9px;
+}
+
+/* ===== ABSOLUTE BADGE ===== */
+.badge{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #d84315;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background: #3e2723;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR (FIXED) -->
+<nav>
+    <h2>☕ Coffee House</h2>
+    <ul>
+        <li>Home</li>
+        <li>Menu</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Fresh Coffee Everyday</h1>
+    <p>Start your day with the perfect brew</p>
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu">
+
+    <!-- STICKY TITLE -->
+    <div class="sticky-title">
+        Today’s Special Offers ☕
+    </div>
+
+    <!-- RELATIVE CONTAINER -->
+    <div class="cards">
+
+        <div class="card">
+            <span class="badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <h3>Espresso</h3>
+            <p>Strong & bold coffee</p>
+            <p><b>Rs. 450</b></p>
+        </div>
+
+        <div class="card">
+            <span class="badge">Hot</span>
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+            <h3>Cappuccino</h3>
+            <p>Creamy and smooth</p>
+            <p><b>Rs. 550</b></p>
+        </div>
+
+        <div class="card">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+            <h3>Latte</h3>
+            <p>Milk with coffee perfection</p>
+            <p><b>Rs. 500</b></p>
+        </div>
+
+        <div class="card">
+            <span class="badge">Popular</span>
+            <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03">
+            <h3>Mocha</h3>
+            <p>Chocolate flavored coffee</p>
+            <p><b>Rs. 600</b></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Coffee House | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
