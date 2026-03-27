@@ -6,198 +6,292 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-/* ===== GLOBAL STYLES ===== */ 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --primary: #6f4e37;
+  --secondary: #ffb74d;
+  --dark: #2e1f1c;
+  --light: #ffffff;
+  --text: #333;
+  --shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
-body{
-    background: #f5f5f5;
-    padding-top: 70px; /* space for fixed navbar */
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* ===== FIXED NAVBAR ===== */
-nav{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: #3e2723;
-    color: white;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 1000;
+html {
+  scroll-behavior: smooth;
 }
 
-nav ul{
-    list-style: none;
-    display: flex;
-    gap: 20px;
+body {
+  background: #f8f9fb;
+  color: var(--text);
+  padding-top: 80px;
 }
 
-nav ul li{
-    cursor: pointer;
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(46, 31, 28, 0.85);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
 }
 
-/* ===== HERO SECTION ===== */
-.hero{
-    height: 90vh;
-    background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
-    url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
-    background-size: cover;
-    background-position: center;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
 }
 
-.hero h1{
-    font-size: 50px;
+nav a {
+  text-decoration: none;
+  color: white;
 }
 
-.hero p{
-    margin-top: 10px;
-    font-size: 18px;
+nav li {
+  position: relative;
+  cursor: pointer;
 }
 
-/* ===== MENU SECTION ===== */
-.menu{
-    padding: 50px 30px;
+nav li::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: var(--secondary);
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
 }
 
-/* ===== STICKY HEADING ===== */
-.sticky-title{
-    position: sticky;
-    top: 70px; /* below navbar */
-    background: #ffcc80;
-    padding: 15px;
-    font-size: 22px;
-    font-weight: bold;
-    z-index: 500;
+nav li:hover::after {
+  width: 100%;
 }
 
-/* ===== RELATIVE CONTAINER ===== */
-.cards{
-    margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    position: relative; /* RELATIVE */
+#theme-toggle {
+  background: var(--secondary);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-/* ===== COFFEE CARD ===== */
-.card{
-    background: white;
-    border-radius: 10px;
-    padding: 20px;
-    position: relative;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+/* ===== HERO ===== */
+.hero {
+  height: 90vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+  url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
 }
 
-.card img{
-    width: 100%;
-    border-radius: 9px;
+.hero h1 {
+  font-size: 55px;
 }
 
-/* ===== ABSOLUTE BADGE ===== */
-.badge{
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: #d84315;
-    color: white;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 5px;
+.hero p {
+  margin-top: 10px;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: var(--secondary);
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* ===== MENU ===== */
+.menu {
+  padding: 60px;
+}
+
+.sticky-title {
+  background: linear-gradient(135deg, #ffcc80, #ffa726);
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3, .card p, .card b {
+  padding: 10px 15px;
+}
+
+.badge {
+  position: absolute;
+  background: var(--secondary);
+  padding: 5px 10px;
+  top: 10px;
+  right: 10px;
+}
+
+/* ===== BUTTON ===== */
+.card button {
+  margin: 10px 15px 20px;
+  padding: 10px;
+  width: calc(100% - 30px);
+  border: none;
+  background: var(--secondary);
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 /* ===== FOOTER ===== */
-footer{
-    background: #3e2723;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 50px;
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 20px;
 }
+
+/* ===== DARK MODE ===== */
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+body.dark .card {
+  background: #1f1f1f;
+}
+
+body.dark nav {
+  background: #000;
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR (FIXED) -->
+<!-- NAVBAR -->
 <nav>
-    <h2>☕ Coffee House</h2>
-    <ul>
-        <li>Home</li>
-        <li>Menu</li>
-        <li>Contact</li>
-    </ul>
+  <h2>☕ Coffee House</h2>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button id="theme-toggle">🌙</button>
 </nav>
 
-<!-- HERO SECTION -->
-<section class="hero">
+<!-- HERO -->
+<section id="home" class="hero">
+  <div>
     <h1>Fresh Coffee Everyday</h1>
     <p>Start your day with the perfect brew</p>
+    <button onclick="orderNow()">Order Now</button>
+  </div>
 </section>
 
-<!-- MENU SECTION -->
-<section class="menu">
+<!-- MENU -->
+<section id="menu" class="menu">
 
-    <!-- STICKY TITLE -->
-    <div class="sticky-title">
-        Today’s Special Offers ☕
+  <div class="sticky-title">Today’s Special ☕</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <span class="badge">Best</span>
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+      <h3>Espresso</h3>
+      <p>Strong coffee</p>
+      <b>Rs.450</b>
+      <button onclick="orderNow()">Order Now</button>
     </div>
 
-    <!-- RELATIVE CONTAINER -->
-    <div class="cards">
-
-        <div class="card">
-            <span class="badge">Best Seller</span>
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
-            <h3>Espresso</h3>
-            <p>Strong & bold coffee</p>
-            <p><b>Rs. 450</b></p>
-        </div>
-
-        <div class="card">
-            <span class="badge">Hot</span>
-            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
-            <h3>Cappuccino</h3>
-            <p>Creamy and smooth</p>
-            <p><b>Rs. 550</b></p>
-        </div>
-
-        <div class="card">
-            <span class="badge">New</span>
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
-            <h3>Latte</h3>
-            <p>Milk with coffee perfection</p>
-            <p><b>Rs. 500</b></p>
-        </div>
-
-        <div class="card">
-            <span class="badge">Popular</span>
-            <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03">
-            <h3>Mocha</h3>
-            <p>Chocolate flavored coffee</p>
-            <p><b>Rs. 600</b></p>
-        </div>
-
+    <div class="card">
+      <span class="badge">Hot</span>
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+      <h3>Cappuccino</h3>
+      <p>Creamy coffee</p>
+      <b>Rs.550</b>
+      <button onclick="orderNow()">Order Now</button>
     </div>
+
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+      <h3>Latte</h3>
+      <p>Milk coffee</p>
+      <b>Rs.500</b>
+      <button onclick="orderNow()">Order Now</button>
+    </div>
+
+  </div>
 </section>
 
 <!-- FOOTER -->
-<footer>
-    <p>© 2026 Coffee House | All Rights Reserved</p>
+<footer id="contact">
+  <p>© 2026 Coffee House | All Rights Reserved</p>
 </footer>
+
+<!-- JS -->
+<script>
+
+// Order button
+function orderNow() {
+  alert("☕ Order placed successfully!");
+  document.querySelector("#menu").scrollIntoView({behavior:"smooth"});
+}
+
+// Dark mode
+const btn = document.getElementById("theme-toggle");
+
+btn.onclick = () => {
+  document.body.classList.toggle("dark");
+  btn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+};
+
+</script>
 
 </body>
 </html>
